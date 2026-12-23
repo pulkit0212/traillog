@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TrailLog</string>
+    <string name="sync_now">Sync now</string>
+    <string name="add_report">Add report</string>
+    <string name="trail">Trail</string>
+    <string name="note">What did you see?</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="empty">No reports yet</string>
+    <string name="offline">Offline</string>
+    <string name="offline_with_pending">Offline. %1$s</string>
+    <plurals name="waiting_to_upload">
+        <item quantity="one">%d change waiting to upload</item>
+        <item quantity="other">%d changes waiting to upload</item>
+    </plurals>
+    <string name="status_pending">Waiting</string>
+    <string name="status_synced">Synced</string>
+    <string name="trail_and_severity">%1$s, %2$s</string>
+    <string name="severity_low">Low</string>
+    <string name="severity_medium">Medium</string>
+    <string name="severity_high">High</string>
+    <string name="message_saved_on_device">Can\'t reach the server. Your changes are saved on this device.</string>
+    <string name="message_conflict">A report was changed in two places. The latest edit was kept.</string>
+    <string name="demo_controls">Demo controls</string>
+    <string name="go_offline">Go offline</string>
+    <string name="go_online">Go online</string>
+    <string name="teammate_edit">Simulate a teammate\'s edit</string>
+</resources>

@@ -1,0 +1,12 @@
+.gradle/
+build/
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+
+# Machine-specific or secret. Never commit these.
+local.properties
+*.jks
+*.keystore
+google-services.json
