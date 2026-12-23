@@ -1,0 +1,40 @@
+name: Verify TrailLog archive
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Extract reviewed source
+        run: |
+          unzip -q traillog-reviewed.zip
+          chmod +x traillog/gradlew
+      - name: Android SDK 35
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build, unit tests and lint
+        working-directory: traillog
+        run: ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+      - name: Keep debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: traillog-debug
+          path: traillog/app/build/outputs/apk/debug/app-debug.apk
+      - name: Keep verification reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-reports
+          path: traillog/**/build/reports/
